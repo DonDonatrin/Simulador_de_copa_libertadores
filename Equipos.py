@@ -80,3 +80,16 @@ Todos_los_equipos = [
     Equipos_Argentinos, Equipos_Brasileros, Equipos_Bolivianos, Equipos_Chilenos, Equipos_Colombianos, Equipos_Ecuatorianos, Equipos_Paraguayos, Equipos_Uruguayos, Equipos_Peruanos, Equipos_Venezolanos
 
 ]
+
+cantidad_total_de_equipos = sum(len(n)for n in Todos_los_equipos)
+#print(cantidad_total_de_equipos)
+
+import random
+
+Todos_los_equipos_Juntos = []
+for equipos in Todos_los_equipos:
+    Todos_los_equipos_Juntos.extend(equipos)
+
+Equipos_participantes = random.sample(Todos_los_equipos_Juntos, 32)
+
+print(Equipos_participantes)

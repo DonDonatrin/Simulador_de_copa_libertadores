@@ -81,15 +81,33 @@ Todos_los_equipos = [
 
 ]
 
-cantidad_total_de_equipos = sum(len(n)for n in Todos_los_equipos)
-#print(cantidad_total_de_equipos)
+# numero de equipos solo muestra la cantidad de equipos totales que hay en total. no es necesario para el desarrollo del codigo
+numero_de_equipos = sum(len(n)for n in Todos_los_equipos)
+#print(numero_de_equipos)
 
 import random
 
+#esta es una sola lista con todos los equipos 
 Todos_los_equipos_Juntos = []
 for equipos in Todos_los_equipos:
     Todos_los_equipos_Juntos.extend(equipos)
 
+#Aleatoriamente escoge treinta y dos equipos y los guarda en Equipos_participantes
 Equipos_participantes = random.sample(Todos_los_equipos_Juntos, 32)
 
-print(Equipos_participantes)
+#print(Equipos_participantes)
+
+grupos = []
+
+vueltas = 0
+while vueltas < 8:
+    grupo = []
+    for i in range(4):
+        equipo = Equipos_participantes.pop()
+        grupo.append(equipo)
+    grupos.append(grupo)
+    vueltas += 1
+
+for numero, grupo in enumerate(grupos, start=1):
+    print(f'grupo{numero}',grupo)
+
